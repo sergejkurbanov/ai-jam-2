@@ -8,7 +8,7 @@ export const docs = {
   instalace: { title: 'Instalace', emoji: '🧰', blurb: 'Co si připravit předem (15 min)', md: instalace },
   kroky: { title: 'Kroky', emoji: '🧭', blurb: 'Průvodce s prompty a checkpointy', md: kroky },
   tahak: { title: 'Tahák', emoji: '⌨️', blurb: 'Claude Code na jedné stránce', md: tahak },
-  lektor: { title: 'Pro kouče', emoji: '🧑‍🏫', blurb: 'Harmonogram, schované chyby, údržba', md: lektor },
+  lektor: { title: 'Pro kouče', emoji: '🧑‍🏫', blurb: 'Program, schované chyby, údržba', md: lektor },
   zdroje: { title: 'Zdroje', emoji: '📚', blurb: 'Rešerše a odkazy', md: zdroje },
 } as const
 

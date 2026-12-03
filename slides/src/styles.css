@@ -199,13 +199,15 @@ a { color: var(--carrot-dark); }
 .doc h2 { font: 800 32px/1.15 var(--display); margin: 56px 0 12px; scroll-margin-top: 16px; }
 .doc h3 { font: 800 24px/1.2 var(--display); margin: 36px 0 8px; scroll-margin-top: 16px; }
 .doc code { font-family: var(--mono); font-size: .88em; background: var(--hay-2); padding: 2px 6px; border-radius: 6px; }
-.doc pre { position: relative; background: var(--ink); color: #fff3e3; border-radius: 16px; padding: 18px 20px; overflow-x: auto; font-size: 15px; line-height: 1.55; }
-.doc pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+/* the top strip belongs to the copy button, so it never covers the text */
+.doc pre { position: relative; background: var(--ink); color: #fff3e3; border-radius: 16px; padding: 64px 20px 18px; overflow: hidden; font-size: 14px; line-height: 1.6; }
+.doc pre::before { content: ''; position: absolute; inset: 0 0 auto; height: 48px; background: rgba(255,255,255,.07); }
+.doc pre code { background: none; padding: 0; font-size: inherit; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .doc .copy {
-  position: absolute; top: 8px; right: 8px; border: 0; border-radius: 10px; padding: 6px 12px; cursor: pointer;
-  background: rgba(255,255,255,.12); color: #fff3e3; font: 700 13px var(--mono);
+  position: absolute; top: 8px; right: 8px; height: 32px; border: 0; border-radius: 10px; padding: 0 14px; cursor: pointer;
+  background: #fff3e3; color: var(--ink); font: 700 13px var(--mono);
 }
-.doc .copy:hover { background: rgba(255,255,255,.22); }
+.doc .copy:hover { background: #fff; }
 .doc blockquote { margin: 16px 0; padding: 12px 20px; border-left: 6px solid var(--carrot); background: var(--hay-2); border-radius: 0 16px 16px 0; }
 .doc blockquote p { margin: 4px 0; }
 .doc table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }

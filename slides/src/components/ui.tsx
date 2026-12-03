@@ -99,14 +99,15 @@ export function Qr({ url, size = 220, label, vertical }: { url: string; size?: n
 
 /** "Teď ty!" exercise slide body: steps on the left, done-when + checkpoint on the right. */
 export function Exercise({
-  step, krok, title, minutes, todo, done, checkpoint,
+  step, krok, title, todo, done, checkpoint, remote = 'origin',
+  rescueNote = '(v terminálu; svou práci si nejdřív ulož, viz Kroky)',
 }: {
-  step: number; krok: string; title: string; minutes: number
-  todo: ReactNode[]; done: ReactNode; checkpoint: string
+  step: number; krok: string; title: string
+  todo: ReactNode[]; done: ReactNode; checkpoint: string; remote?: string; rescueNote?: string
 }) {
   return (
     <div className="slide">
-      <div className="kicker">Teď ty! · {krok} · ~{minutes} min</div>
+      <div className="kicker">Teď ty! · {krok}</div>
       <h2 className="h2" style={{ marginBottom: 44 }}>{title}</h2>
       <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: 56, flex: 1, minHeight: 0 }}>
         <ol className="list">
@@ -124,8 +125,8 @@ export function Exercise({
           <div className="card flat" style={{ background: 'var(--hay-2)' }}>
             <div className="kicker" style={{ marginBottom: 16 }}>🛟 Zasekla ses?</div>
             <div className="body">Průvodce s prompty: <b>web → Kroky</b></div>
-            <div className="mono" style={{ fontSize: 26, marginTop: 14, fontWeight: 700 }}>git reset --hard origin/{checkpoint}</div>
-            <div className="small" style={{ marginTop: 6 }}>(svou práci si nejdřív ulož, viz Kroky)</div>
+            <div className="mono" style={{ fontSize: 26, marginTop: 14, fontWeight: 700 }}>git reset --hard {remote}/{checkpoint}</div>
+            <div className="small" style={{ marginTop: 6 }}>{rescueNote}</div>
           </div>
         </div>
       </div>

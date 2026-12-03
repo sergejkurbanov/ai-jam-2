@@ -18,7 +18,6 @@ export function Blok3Slide() {
 export function AbsolutelyRightSlide({ step }: SlideProps) {
   return (
     <div className="slide center">
-      <div className="kicker">Meme večera</div>
       <motion.div
         className="card"
         style={{ maxWidth: 1300, textAlign: 'left', padding: '48px 56px' }}
@@ -48,12 +47,12 @@ export function DebugSlide({ step }: SlideProps) {
     ['Reprodukuj', 'přesně: co udělám, co se stane, co se mělo stát'],
     ['Posbírej důkazy', 'konzole, síť, screenshot, chybová hláška celá'],
     ['Hypotéza', '„proč myslíš, že se to děje?“ (a ať to ověří)'],
-    ['Červený test', 'který chybu chytí'],
     ['Oprava', 'nejmenší možná'],
-    ['Ověř', 'test zelený, appka v prohlížeči funguje'],
+    ['Test', 'který chybu příště chytí'],
+    ['Ověř', 'testy prošly a appka v prohlížeči funguje'],
   ]
   return (
-    <Slide kicker="Debugging s AI" title="Nejdřív najdi, pak oprav">
+    <Slide kicker="Debugging s AI" title="Když se chyba pořád vrací">
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
         {steps.map(([t, s], i) => (
           <Reveal key={t} step={step} at={i < 3 ? 0 : 1} delay={(i % 3) * 0.1}>
@@ -67,7 +66,7 @@ export function DebugSlide({ step }: SlideProps) {
       </div>
       <Reveal step={step} at={2}>
         <p className="body" style={{ marginTop: 40 }}>
-          Když řekneš jen „oprav to“, Claude často opraví <i>příznak</i>, ne <i>příčinu</i>. Dvakrát neúspěšně? Nová session a lepší zadání s tím, co už víš.
+          Většinou stačí chybu popsat a říct „oprav to“, Claude příčinu obvykle najde sám. Když se podobný problém <b>opakuje</b>, zkus tenhle pokročilejší postup. Ideálně v nové session a s tím, co už víš.
         </p>
       </Reveal>
     </Slide>
@@ -81,12 +80,11 @@ export function BugHuntSlide({ step }: SlideProps) {
       step={step}
       krok="Krok 5a"
       title="Lov chyb 🐛"
-      minutes={15}
       checkpoint="krok-4"
       todo={[
-        <>Všechny skočíme na <code className="mono">krok-4</code>. Jsou v něm <b>3 schované chyby</b></>,
+        <>Všichni skočíme na <code className="mono">krok-4</code>. Jsou v něm <b>3 schované chyby</b></>,
         <><i>„Proklikej appku v prohlížeči jako uživatelka, obnov stránku, projeď všechny koně. Sleduj konzoli. <b>Zatím nic neopravuj</b>, sepiš chyby.“</i></>,
-        <><i>„Ke každé chybě nejdřív červený test, pak oprava.“</i></>,
+        <><i>„Oprav je a ke každé přidej test, který ji příště chytí.“</i></>,
       ]}
       done={<>Našla jsi všechny tři chyby, každá má test, který ji hlídá, a testy i build jsou zelené.</>}
     />
@@ -146,15 +144,15 @@ export function A11ySlide({ step }: SlideProps) {
     ['🐢', 'Pohyb', 'respektuj „omezit animace“'],
   ]
   return (
-    <Slide kicker="Přístupnost není bonus" title="AI na ni zapomíná. Ty nezapomeň.">
+    <Slide kicker="Přístupnost" title="Co si u appky zkontrolovat">
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
         {items.map(([e, t, s], i) => (
           <Reveal key={t} step={step} delay={i * 0.07}>
-            <div className="card" style={{ display: 'flex', gap: 22, alignItems: 'start' }}>
-              <div style={{ fontSize: 56 }}>{e}</div>
+            <div className="card" style={{ display: 'flex', gap: 22, alignItems: 'start', height: 192 }}>
+              <div style={{ fontSize: 56, lineHeight: 1, width: 64, flexShrink: 0, textAlign: 'center' }}>{e}</div>
               <div>
                 <div className="h3" style={{ fontSize: 36 }}>{t}</div>
-                <div className="small">{s}</div>
+                <div className="small" style={{ marginTop: 8 }}>{s}</div>
               </div>
             </div>
           </Reveal>
@@ -176,11 +174,10 @@ export function PolishSlide({ step }: SlideProps) {
       step={step}
       krok="Krok 5b"
       title="Přístupnost a mobil"
-      minutes={15}
       checkpoint="krok-5"
       todo={[
         <>Vezmi si subagenta: <code className="mono">git checkout origin/krok-5 -- .claude/agents/</code></>,
-        <><i>„Pusť subagenta a11y-reviewer a oprav nálezy. Kontrast v tokenech.“</i></>,
+        <><i>„Pusť subagenta a11y-reviewer a oprav nálezy. Kontrast v design tokenech.“</i></>,
         <><i>„Screenshoty na 375, 768 a 1280 px. Projdi appku jen klávesnicí.“</i></>,
         <>Bonus: <code className="mono">/code-review</code></>,
       ]}
@@ -209,9 +206,9 @@ export function DeploySlide({ step }: SlideProps) {
             <p className="body" style={{ marginTop: 24 }}>Na podadrese <code className="mono">/konicek/</code> pozor na cesty: <code className="mono">base: './'</code> ve Vite.</p>
           </div>
           <div className="card" style={{ background: 'var(--hay-2)' }}>
-            <div className="h3">🛡️ Auto režim se zeptá</div>
+            <div className="h3">🛡️ Auto: řekni přesně, co smí</div>
             <p className="small" style={{ marginTop: 10 }}>
-              Push, vytvoření repa a nasazení jsou akce „ven ze světa“. Klasifikátor je nechá schválit tebou. A tak to má být.
+              Rizikové akce (force push, cizí remote, nasazení) blokuje. Když je v zadání jasně pojmenuješ, <b>většinou je pustí</b>. Proto je v promptu repo, push i Pages.
             </p>
           </div>
         </div>
@@ -226,13 +223,14 @@ export function Krok6Slide({ step }: SlideProps) {
       step={step}
       krok="Krok 6"
       title="Ship it! 🚀"
-      minutes={10}
       checkpoint="krok-6"
+      remote="jam"
+      rescueNote="(v terminálu; svou práci si nejdřív ulož. Ještě nemáš remote jam? Pak origin/krok-6)"
       todo={[
-        <>Prompt na nasazení zkopíruj z Kroků</>,
-        <>Schval vytvoření repa a push</>,
+        <>V terminálu pusť <code className="mono">gh auth status</code>: má tam být ✓ Logged in</>,
+        <>Prompt zkopíruj z Kroků, režim klidně nech na <b>Auto</b></>,
+        <>Auto něco zablokoval? Napiš přesně, co povoluješ</>,
         <>Otevři odkaz na mobilu 📱</>,
-        <>Pošli ho do Slacku 💘</>,
       ]}
       done={<>Koníček běží na <code className="mono">tvuj-github.github.io/konicek</code>.</>}
     />
@@ -246,11 +244,11 @@ export function HabitsSlide({ step }: SlideProps) {
     'Chtěj důkaz, ne „hotovo“',
     'Plán před kódem',
     'Nech se vyzpovídat',
-    'Buď konkrétní: soubor, příznak, cíl',
+    'Buď konkrétní: kde, co se děje, co chceš',
     'Nový úkol = nová session',
-    'Zastav ho brzo (Esc)',
+    'Nauč ho svůj projekt (CLAUDE.md)',
     'Malé commity = záchranná síť',
-    'Test nejdřív červeně',
+    'Zelené testy nestačí, appku proklikej',
     'Co se opakuje → skill, co musí platit → hook',
   ]
   return (
@@ -272,15 +270,15 @@ export function HabitsSlide({ step }: SlideProps) {
 /* ------------------------------------------------------------------ */
 export function UnderusedSlide({ step }: SlideProps) {
   const items = [
-    ['Diff ⌘⇧D', 'co přesně změnil, s komentáři k jednotlivým řádkům'],
-    ['Výstupní styl Learning', 'Claude nechá část kódu na tobě. Ideální, když se učíš.'],
+    ['Ukaž prstem ⌘⇧S', 'klikni na prvek v prohlížeči místo „to tlačítko vpravo dole“'],
     ['Vedlejší chat ⌘;', 'rychlá otázka bokem, která nezaplní kontext'],
-    ['Auto-verify', 'agent, který se sám podívá, co nakódoval'],
-    ['Skills a hooky', 'jednou napíšeš, pořád to funguje'],
+    ['/verify a Auto-verify', 'agent si appku sám pustí a podívá se, co nakódoval'],
+    ['„be ambitious“', 'jinak udělá nejmenší verzi, co projde. Řekni, kolik chceš.'],
     ['Paralelní sessions', 'víc úkolů najednou, každý ve vlastní kopii repa (worktree)'],
+    ['Cloud session', 'dlouhý úkol běží dál, i když zaklapneš notebook'],
   ]
   return (
-    <Slide kicker="Co lidi skoro nepoužívají" title="Využíváš ho celého?">
+    <Slide kicker="Co lidi skoro nepoužívají" title="Co všechno ještě umí">
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
         {items.map(([t, s], i) => (
           <Reveal key={t} step={step} at={i < 2 ? 0 : i < 4 ? 1 : 2}>
@@ -311,6 +309,7 @@ export function NextSlide({ step }: SlideProps) {
                 <li>🎯 bonusy z Kroků (undo, mrkev, tmavý režim)</li>
                 <li>🧩 vlastní skill pro svou práci</li>
                 <li>📖 Tahák a Zdroje na webu</li>
+                <li>🎬 Lydia Hallie: Rethinking Claude Code Best Practices (17 min)</li>
               </ul>
             </div>
           </Reveal>
@@ -320,6 +319,9 @@ export function NextSlide({ step }: SlideProps) {
             <div className="h3">A co ostatní nástroje?</div>
             <p className="small" style={{ marginTop: 12 }}>
               Principy z dneška platí všude: kontext, plán, ověření.
+            </p>
+            <p className="small" style={{ marginTop: 12 }}>
+              <b>Kam to směřuje:</b> sessions v cloudu, CI jako záchranná síť a jedna session, která řídí ostatní.
             </p>
             <ul className="list" style={{ marginTop: 20 }}>
               <li style={{ fontSize: 28 }}><b>Cursor</b> editor s agentem a našeptávačem</li>
@@ -339,11 +341,8 @@ export function ThanksSlide() {
     <div className="slide" style={{ justifyContent: 'center' }}>
       <Horse id="bara" size={300} rotate={-6} style={{ position: 'absolute', right: 560, top: 140 }} />
       <Horse id="trojan" size={300} rotate={5} style={{ position: 'absolute', right: 170, top: 240 }} />
-      <div className="kicker">To je všechno, přátelé</div>
+      <div className="kicker">To je všechno, díky!</div>
       <h2 className="h1" style={{ fontSize: 170 }}>Íhahá! 💘</h2>
-      <p className="lead" style={{ marginTop: 32, maxWidth: 900 }}>
-        Díky! Prosím vyplň zpětnou vazbu, podle ní stavíme AI jam #3.
-      </p>
       <div style={{ marginTop: 64 }}>
         <Qr url={SITE_URL} size={220} label={SITE_URL.replace('https://', '')} />
       </div>

@@ -1,7 +1,7 @@
 # AI jam #2 · Koníček 🐴
 
 Workshop [React Girls](https://reactgirls.com/courses/ai-jam): s [Claude Code](https://code.claude.com) za jeden večer postavíme
-Tinder pro koně, od prázdného repa po nasazený frontend. **Ty vedeš, AI kóduje.**
+Tinder pro koně, od prázdného repa po nasazený frontend.
 
 🌐 **Web s prezentací a návody: https://sergejkurbanov.github.io/ai-jam-2/**
 
@@ -10,7 +10,7 @@ Tinder pro koně, od prázdného repa po nasazený frontend. **Ty vedeš, AI kó
 | 🧰 [Instalace](docs/instalace.md) | co si připravit předem (pošli účastnicím aspoň týden dopředu) |
 | 🧭 [Kroky](docs/kroky.md) | průvodce workshopem: prompty ke zkopírování, checkpointy |
 | ⌨️ [Tahák](docs/tahak.md) | Claude Code na jedné stránce |
-| 🧑‍🏫 [Pro kouče](docs/lektor.md) | harmonogram, schované chyby, checklist, údržba |
+| 🧑‍🏫 [Pro kouče](docs/lektor.md) | program, schované chyby, checklist, údržba |
 | 📚 [Zdroje](docs/zdroje.md) | rešerše a odkazy |
 
 ## Na workshopu
@@ -19,7 +19,7 @@ Tinder pro koně, od prázdného repa po nasazený frontend. **Ty vedeš, AI kó
 git clone -b main https://github.com/sergejkurbanov/ai-jam-2.git konicek
 ```
 
-Pak v desktopové appce Claude: záložka **Code** → **Local** → **Open folder…** → `konicek`.
+Pak v desktopové appce Claude: záložka **Code** → **+ New** → pod polem pro zprávu **This computer** a vedle **Open folder…** → `konicek`.
 
 ## Jak je repo poskládané
 

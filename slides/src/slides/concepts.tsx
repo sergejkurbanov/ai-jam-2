@@ -62,7 +62,7 @@ export function ContextSlide({ step }: SlideProps) {
   return (
     <Slide kicker="Kontext" title="Co Claude „drží v hlavě“">
       <p className="lead" style={{ maxWidth: 1400 }}>
-        Claude si nic nepamatuje mezi sezeními. Ví jen to, co je teď v <b style={{ color: 'var(--ink)' }}>kontextovém okně</b>. A to se plní.
+        Konverzaci si mezi sezeními nepamatuje (jen CLAUDE.md a pár vlastních poznámek). Ví to, co je teď v <b style={{ color: 'var(--ink)' }}>kontextovém okně</b>. A to se plní.
       </p>
       <div style={{ display: 'flex', height: 110, borderRadius: 28, overflow: 'hidden', marginTop: 56, background: '#fff', boxShadow: 'var(--shadow)' }}>
         {parts.map(([label, w, color], i) => (
@@ -121,7 +121,7 @@ export function ThreeThingsSlide({ step }: SlideProps) {
 export function TourSlide() {
   const keys: [string, string][] = [
     ['⌘⇧M', 'režim: Manual → Accept edits → Plan → Auto'],
-    ['Esc', 'zastav! (klidně hned, jak jde špatně)'],
+    ['Esc', 'zastav Clauda, klidně hned, když jde špatným směrem'],
     ['⌘N', 'nová session pro nový úkol'],
     ['@soubor', 'přilož soubor, obrázek přes + nebo přetažením'],
     ['⌘⇧B', 'vestavěný prohlížeč: Claude vidí appku'],
@@ -140,9 +140,9 @@ export function TourSlide() {
           ))}
         </tbody>
       </table>
-      <p className="small" style={{ marginTop: 12, fontSize: 22 }}>
-        Na Windows místo ⌘ zmáčkni Ctrl. Režim Auto: Claude dělá věci bez ptaní a hlídá ho bezpečnostní klasifikátor.
-        Na učení doporučuju začít v Manual nebo Plan, ať vidíš, co dělá.
+      <p className="small" style={{ marginTop: 12, fontSize: 28 }}>
+        Na Windows místo ⌘ zmáčkni Ctrl.<br />
+        Jeď v <b>Auto</b>: neptá se na každý krok a rizikové akce blokuje. Na větší věci si nejdřív přepni na <b>Plan</b>.
       </p>
     </Slide>
   )
@@ -154,13 +154,11 @@ export function Krok0Slide({ step }: SlideProps) {
       step={step}
       krok="Krok 0"
       title="Rozhlédni se"
-      minutes={5}
       checkpoint="main"
       todo={[
-        <>Naklonuj repo a otevři ho v appce: <b>Code → Local → Open folder…</b></>,
+        <>Naklonuj repo a otevři ho v appce: <b>Code → + New → This computer → Open folder…</b></>,
         <>Zeptej se: <i>„Co je v téhle složce a co máme postavit?“</i></>,
         <>Najdi přepínač režimů pod polem pro zprávu a v něm <b>Plan</b></>,
-        <>Pusť <code className="mono">/context</code> a otevři terminál <span className="kbd">Ctrl+`</span></>,
       ]}
       done={<>Claude ti vlastními slovy popsal zadání a víš, kde je plánovací režim.</>}
     />

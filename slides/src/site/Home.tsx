@@ -8,12 +8,12 @@ export function Home() {
       <SiteNav />
       <header className="home-hero">
         <h1>
-          Ty vedeš,
+          Stavíme appku
           <br />
-          AI kóduje.
+          s Claude Code
         </h1>
         <p>
-          AI jam #2 od React Girls. Za jeden večer s Claude Code postavíme Koníčka: Tinder pro koně 🐴💘. Od prázdného repa
+          AI jam #2 od React Girls. Za jeden večer postavíme Koníčka: Tinder pro koně 🐴💘. Od prázdného repa
           až po nasazený frontend.
         </p>
       </header>

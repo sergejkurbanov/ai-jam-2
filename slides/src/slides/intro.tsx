@@ -26,13 +26,13 @@ export function TitleSlide() {
         <div className="kicker">React Girls · AI jam #2</div>
       </Reveal>
       <h1 className="h1" style={{ fontSize: 150, maxWidth: 1100 }}>
-        <Words text="Ty vedeš," delay={0.2} />
+        <Words text="Stavíme appku" delay={0.2} />
         <br />
-        <Words text="AI kóduje." className="carrot" delay={0.4} />
+        <Words text="s Claude Code" className="carrot" delay={0.4} />
       </h1>
       <Reveal step={0} delay={0.9}>
         <p className="lead" style={{ marginTop: 40, maxWidth: 950 }}>
-          Dnes s Claude Code postavíme <b style={{ color: 'var(--ink)' }}>Koníčka</b>: Tinder pro koně. Od prázdného repa po
+          Dnes postavíme <b style={{ color: 'var(--ink)' }}>Koníčka</b>: Tinder pro koně. Od prázdného repa po
           nasazenou appku 🐴💘
         </p>
       </Reveal>
@@ -49,19 +49,18 @@ export function TitleSlide() {
 /* ------------------------------------------------------------------ */
 export function AgendaSlide({ step }: SlideProps) {
   const blocks = [
-    ['18:00', 'Úvod', 'Jak funguje agent a proč je kontext všechno', 'pepik'],
-    ['18:15', 'Než napíšeš první prompt', 'Pravidla projektu, plán před kódem, CLAUDE.md, hooky', 'doubek'],
-    ['19:05', 'Z obrázku do Reactu', 'Skica → komponenty, design tokeny, skills, AI s očima, testy', 'lucka'],
-    ['20:15', 'Ship it!', 'Lov chyb, subagenti, přístupnost, mobil a nasazení', 'hvezda'],
+    ['Úvod', 'Jak funguje agent a proč je kontext všechno', 'pepik'],
+    ['Než napíšeš první prompt', 'Pravidla projektu, plán před kódem, CLAUDE.md, hooky', 'doubek'],
+    ['Z obrázku do Reactu', 'Skica → komponenty, design tokeny (proměnné), skills, AI s očima, testy', 'lucka'],
+    ['Ship it!', 'Lov chyb, subagenti, přístupnost, mobil a nasazení', 'hvezda'],
   ]
   return (
-    <Slide kicker="Dnešní večer" title="Čtyři části, dvě pauzy, jedna appka">
+    <Slide kicker="Dnešní večer">
       <div style={{ display: 'grid', gap: 22 }}>
-        {blocks.map(([time, title, sub, horse], i) => (
-          <Reveal key={time} step={step} delay={i * 0.1}>
+        {blocks.map(([title, sub, horse], i) => (
+          <Reveal key={title} step={step} delay={i * 0.1}>
             <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 36, padding: '22px 36px' }}>
               <img src={`./kone/${horse}.svg`} alt="" style={{ width: 84, height: 84, borderRadius: '50%', objectFit: 'cover' }} />
-              <div className="mono" style={{ fontSize: 30, fontWeight: 700, color: 'var(--muted)', width: 110 }}>{time}</div>
               <div>
                 <div className="h3" style={{ fontSize: 42 }}>{title}</div>
                 <div className="small" style={{ fontSize: 26 }}>{sub}</div>
@@ -114,38 +113,6 @@ export function DemoSlide() {
 }
 
 /* ------------------------------------------------------------------ */
-export function HorseTinderSlide({ step }: SlideProps) {
-  return (
-    <Slide kicker="Proč zrovna koně?" title="„Postav mi Tinder pro koně“">
-      <div className="grid2" style={{ alignItems: 'center' }}>
-        <div>
-          <p className="body">
-            Running gag z YouTube kanálu <b>Fireship</b>. Kdykoliv je potřeba ukázat, co umí nový framework nebo AI
-            model, staví se <span className="hl">Horse Tinder</span>.
-          </p>
-          <Reveal step={step} at={1}>
-            <p className="body" style={{ marginTop: 32 }}>
-              Dneska je to neoficiální benchmark AI nástrojů. A taky ideální workshopová appka: dost malá na jeden večer,
-              dost velká na skutečné problémy.
-            </p>
-          </Reveal>
-          <Reveal step={step} at={2}>
-            <p className="body" style={{ marginTop: 32 }}>
-              Všech 12 koní je nakreslených kódem 🎨. Seznamte se třeba s <b>Trojanem</b>: uvnitř má velké překvapení.
-            </p>
-          </Reveal>
-        </div>
-        <div style={{ position: 'relative', height: 640 }}>
-          {['bara', 'unicornelius', 'trojan', 'hopik', 'max'].map((id, i) => (
-            <Horse key={id} id={id} size={230} rotate={(i - 2) * 6} style={{ left: 40 + i * 110, top: 40 + Math.abs(i - 2) * 40 }} />
-          ))}
-        </div>
-      </div>
-    </Slide>
-  )
-}
-
-/* ------------------------------------------------------------------ */
 export function StartSlide({ step }: SlideProps) {
   return (
     <Slide kicker="Začni tady" title="Všechno je na jednom webu">
@@ -153,7 +120,8 @@ export function StartSlide({ step }: SlideProps) {
         <div style={{ display: 'grid', gap: 28 }}>
           <Prompt label="Terminál" style={{ fontSize: 23 }}>
             {CLONE}
-            {'\n'}<span className="d"># pak v appce Claude: Code → Local → Open folder… → konicek</span>
+            {'\n'}<span className="d"># pak v appce Claude: Code → + New</span>
+            {'\n'}<span className="d"># pod polem pro zprávu: This computer → Open folder… → konicek</span>
           </Prompt>
           <Reveal step={step} at={1}>
             <div className="card">
@@ -168,7 +136,7 @@ export function StartSlide({ step }: SlideProps) {
               <div className="h3" style={{ fontSize: 40 }}>🛟 Zasekla ses? Nevadí.</div>
               <p className="body" style={{ marginTop: 12 }}>
                 Každý krok má hotovou verzi ve větvi <code className="mono">krok-1</code> až <code className="mono">krok-6</code>.
-                Svou práci uložíš stranou a skočíš tam, kde jsme. Bez ptaní, bez stresu.
+                Svou práci uložíš stranou a skočíš tam, kde jsme. A klidně se ptej, koučové jsou tu pro tebe.
               </p>
             </div>
           </Reveal>

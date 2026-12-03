@@ -130,7 +130,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
   const total = slides.length
 
   return (
-    <div className="viewport">
+    <div className="viewport" style={slide.bare ? { background: slide.bare } : undefined}>
       <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
         <AnimatePresence initial={false} custom={dir.current}>
           <motion.div
@@ -150,7 +150,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
             <S step={pos.step} />
           </motion.div>
         </AnimatePresence>
-        {chrome && (
+        {chrome && !slide.bare && (
           <>
             <div className="progress" style={{ width: `${((pos.index + (pos.step + 1) / stepsOf(slide)) / total) * 100}%` }} />
             <a className="brand" href="#/">🐴 AI JAM #2 · REACT GIRLS</a>

@@ -12,9 +12,9 @@ export type SlideDef = {
   steps?: number
   /** speaker notes (Czech) */
   notes: string
-  /** rough minutes to spend */
-  minutes?: number
   /** section label shown top-left */
   section?: string
+  /** full-bleed slide: own viewport background, no progress bar / counter */
+  bare?: string
   Component: FC<SlideProps>
 }

@@ -44,14 +44,11 @@ export function Presenter({ slides }: { slides: SlideDef[] }) {
 
   const slide = slides[pos.index]
   const next = slides[pos.index + 1]
-  // planned time up to the end of the current slide
-  const planned = slides.slice(0, pos.index + 1).reduce((a, s) => a + (s.minutes ?? 0.6), 0)
-  const total = slides.reduce((a, s) => a + (s.minutes ?? 0.6), 0)
   const elapsed = start ? now - start : 0
 
   return (
     <div className="presenter">
-      <main>
+      <main key={pos.index}>
         <div className="p-label">Slajd {pos.index + 1} / {slides.length} · krok {pos.step + 1} / {stepsOf(slide)}</div>
         <div className="p-title">{slide.title}</div>
         <div className="p-notes">{slide.notes}</div>
@@ -60,7 +57,6 @@ export function Presenter({ slides }: { slides: SlideDef[] }) {
         <div>
           <div className="p-label">Uplynulo</div>
           <div className="p-big">{fmt(elapsed)}</div>
-          <div className="small">plán: ~{planned.toFixed(1)} z {total.toFixed(0)} min</div>
           <button style={{ marginTop: 12, width: '100%' }} onClick={() => setStart(Date.now())}>
             {start ? 'Znovu od nuly' : 'Spustit čas'}
           </button>

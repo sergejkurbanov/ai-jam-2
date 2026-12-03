@@ -1,9 +1,9 @@
 # AI jam #2: instalace před workshopem
 
 Zabere to asi 15 minut. Udělej to prosím **předem**, ať na místě jen tvoříme.
-Kdyby cokoliv nešlo, napiš nám na Slack. Rádi pomůžeme a na místě to nikoho nezdrží.
+Kdyby cokoliv nešlo, napiš nám předem. Rádi pomůžeme a na místě to nikoho nezdrží.
 
-**Na workshopu všechny používáme jeden nástroj: desktopovou appku Claude (záložka Code).**
+**Na workshopu všichni používáme jeden nástroj: desktopovou appku Claude (záložka Code).**
 
 ## 1. Účet Claude Pro
 
