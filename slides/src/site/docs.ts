@@ -13,3 +13,6 @@ export const docs = {
 } as const
 
 export type DocName = keyof typeof docs
+
+/** Docs linked from the site. `lektor` is left out on purpose: it only opens at #/doc/lektor. */
+export const listedDocs = (Object.keys(docs) as DocName[]).filter((name) => name !== 'lektor')

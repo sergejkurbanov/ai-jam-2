@@ -1,5 +1,5 @@
 import { APP_URL, REPO_URL } from '../config'
-import { docs, type DocName } from './docs'
+import { docs, listedDocs } from './docs'
 import { SiteNav } from './SiteNav'
 
 export function Home() {
@@ -13,7 +13,7 @@ export function Home() {
           s Claude Code
         </h1>
         <p>
-          AI jam #2 od React Girls. Za jeden večer postavíme Koníčka: Tinder pro koně 🐴💘. Od prázdného repa
+          AI jam #2 od ReactGirls. Za jeden večer postavíme Koníčka: Tinder pro koně 🐴💘. Od prázdného repa
           až po nasazený frontend.
         </p>
       </header>
@@ -21,9 +21,9 @@ export function Home() {
         <a className="tile" href="#/slides/1" style={{ background: 'var(--ink)', color: '#fff3e3' }}>
           <span className="emoji">🎬</span>
           <b>Prezentace</b>
-          <span style={{ color: '#d9c7b4' }}>Šipkami dál, P = poznámky</span>
+          <span style={{ color: '#d9c7b4' }}>Slajdy z dnešního večera</span>
         </a>
-        {(Object.keys(docs) as DocName[]).map((name) => (
+        {listedDocs.map((name) => (
           <a key={name} className="tile" href={`#/doc/${name}`}>
             <span className="emoji">{docs[name].emoji}</span>
             <b>{docs[name].title}</b>

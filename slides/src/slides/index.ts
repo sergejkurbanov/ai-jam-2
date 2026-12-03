@@ -9,7 +9,7 @@ import {
   NextSlide, PolishSlide, SubagentsSlide, ThanksSlide, UnderusedSlide,
 } from './blok3'
 
-/** background of the React Girls template */
+/** background of the ReactGirls template */
 const BRAND_BG = '#faf5ed'
 
 const INTRO = 'Úvod'
@@ -290,10 +290,10 @@ Kam to směřuje: v Anthropicu běží desítky sessions naráz, hodiny, v cloud
   },
   {
     id: 'thanks', title: 'Díky', Component: ThanksSlide, section: END,
-    notes: `Díky koučům, React Girls a partnerovi.`,
+    notes: `Díky koučům, ReactGirls a partnerovi.`,
   },
   {
-    id: 'closing', title: 'React Girls', bare: BRAND_BG, Component: ClosingSlide,
+    id: 'closing', title: 'ReactGirls', bare: BRAND_BG, Component: ClosingSlide,
     notes: `Nech svítit na konci, při povídání a focení.`,
   },
 ]

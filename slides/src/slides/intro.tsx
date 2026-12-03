@@ -23,7 +23,7 @@ export function TitleSlide() {
         </motion.div>
       ))}
       <Reveal step={0} delay={0.1}>
-        <div className="kicker">React Girls · AI jam #2</div>
+        <div className="kicker">ReactGirls · AI jam #2</div>
       </Reveal>
       <h1 className="h1" style={{ fontSize: 150, maxWidth: 1100 }}>
         <Words text="Stavíme appku" delay={0.2} />

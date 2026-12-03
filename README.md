@@ -1,6 +1,6 @@
 # AI jam #2 · Koníček 🐴
 
-Workshop [React Girls](https://reactgirls.com/courses/ai-jam): s [Claude Code](https://code.claude.com) za jeden večer postavíme
+Workshop [ReactGirls](https://reactgirls.com/courses/ai-jam): s [Claude Code](https://code.claude.com) za jeden večer postavíme
 Tinder pro koně, od prázdného repa po nasazený frontend.
 
 🌐 **Web s prezentací a návody: https://sergejkurbanov.github.io/ai-jam-2/**
@@ -10,7 +10,6 @@ Tinder pro koně, od prázdného repa po nasazený frontend.
 | 🧰 [Instalace](docs/instalace.md) | co si připravit předem (pošli účastnicím aspoň týden dopředu) |
 | 🧭 [Kroky](docs/kroky.md) | průvodce workshopem: prompty ke zkopírování, checkpointy |
 | ⌨️ [Tahák](docs/tahak.md) | Claude Code na jedné stránce |
-| 🧑‍🏫 [Pro kouče](docs/lektor.md) | program, schované chyby, checklist, údržba |
 | 📚 [Zdroje](docs/zdroje.md) | rešerše a odkazy |
 
 ## Na workshopu
@@ -50,7 +49,7 @@ Push do `web` nasadí web na GitHub Pages (`.github/workflows/pages.yml`).
 ## Skripty
 
 - `scripts/kone.mjs`: nakreslí SVG portréty koní z `scripts/kone-data.mjs` a vygeneruje `kone.json`
-- `scripts/skica.html`: zdroj skici (do PNG přes headless Chrome, viz [Pro kouče](docs/lektor.md#jak-upravit-checkpointy))
+- `scripts/skica.html`: zdroj skici (do PNG přes headless Chrome, viz `docs/lektor.md`)
 - `scripts/build-app.sh`: postaví appku z checkpointu do `slides/public/app`
 
 Koně jsou nakreslení kódem, žádné fotky, žádné licence k řešení.

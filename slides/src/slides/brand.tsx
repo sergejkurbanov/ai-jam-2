@@ -2,11 +2,11 @@ import type { CSSProperties } from 'react'
 import { motion } from 'motion/react'
 import { EASE } from '../components/ui'
 
-// Opening and closing slide from the React Girls Canva template, redrawn 1:1 on the 1920×1080 stage.
+// Opening and closing slide from the ReactGirls Canva template, redrawn 1:1 on the 1920×1080 stage.
 const C = { cyan: '#05cddd', coral: '#fe7160', lilac: '#b8b4fa', yellow: '#ffda3c', ink: '#2d3134' }
 
 type Round = 'all' | 'top' | 'bottom' | 'left' | 'right' | 'none'
-/** x, y, width, height, colour ('atom' = React Girls symbol), rounded side */
+/** x, y, width, height, colour ('atom' = ReactGirls symbol), rounded side */
 type Shape = [x: number, y: number, w: number, h: number, fill: keyof typeof C | 'atom', round?: Round]
 
 const radius = (w: number, h: number, round: Round = 'none') => {
@@ -57,7 +57,7 @@ const OPENING: Shape[] = [
 export function OpeningSlide() {
   return (
     <div className="slide">
-      <img src="./brand/reactgirls-dark.png" alt="React Girls" style={at(108, 111, 287)} />
+      <img src="./brand/reactgirls-dark.png" alt="ReactGirls" style={at(108, 111, 287)} />
       <h1 style={{ ...at(108, 442), ...text(143, 700, C.ink) }}>AI Jam #2</h1>
       <p style={{ ...at(108, 871), ...text(45.5, 400, C.cyan) }}>3.12.2026</p>
       <p style={{ ...at(556, 871), ...text(45.5, 400, C.ink) }}>Partner akce:</p>
@@ -83,7 +83,7 @@ export function ClosingSlide() {
       <Shapes shapes={CLOSING} />
       <motion.img
         src="./brand/reactgirls-white.png"
-        alt="React Girls"
+        alt="ReactGirls"
         style={at(622, 491, 380)}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

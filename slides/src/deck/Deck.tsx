@@ -153,7 +153,7 @@ export function Deck({ slides }: { slides: SlideDef[] }) {
         {chrome && !slide.bare && (
           <>
             <div className="progress" style={{ width: `${((pos.index + (pos.step + 1) / stepsOf(slide)) / total) * 100}%` }} />
-            <a className="brand" href="#/">🐴 AI JAM #2 · REACT GIRLS</a>
+            <a className="brand" href="#/">🐴 AI JAM #2 · REACTGIRLS</a>
             {slide.section && <div className="section-tag">{slide.section}</div>}
             <div className="counter">{pos.index + 1} / {total}</div>
           </>
